@@ -23,7 +23,7 @@ const Nav = () => {
     ];
 
     return (
-        <nav className="sticky top-0 z-[80] w-full border-slate-900/5">
+        <nav className="sticky top-0 z-[80] w-full border-slate-900/50">
             <div
                 className="text-lg text-white text-center p-4 px-4 flex justify-between items-center relative z-[70] backdrop-blur-md border-b border-slate-900/5 shadow-sm">
                 <div>
@@ -37,9 +37,9 @@ const Nav = () => {
                         <Buttons label="1" to="/concept-2" className="!w-30 !text-sm"/>
                         <Buttons label="2" to="/concept-1" className="!w-30 !text-sm"/>
                         <Buttons label="3" to="/book-now" className="!w-30 !text-sm"/>
-                        <Buttons label="5" to="/thursday-pasta-party" className="!w-30 !text-sm"/>
-                        <Buttons label="6" to="/upcoming" className="!w-30 !text-sm"/>
-                        <Buttons label="7" to="/Rhythm" className="!w-30 !text-sm"/>
+                        <Buttons label="4" to="/thursday-pasta-party" className="!w-30 !text-sm"/>
+                        <Buttons label="5" to="/upcoming" className="!w-30 !text-sm"/>
+                        <Buttons label="6" to="/Rhythm" className="!w-30 !text-sm"/>
                     </div>
                 )}
 

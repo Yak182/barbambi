@@ -1,19 +1,30 @@
 import Buttons from "../components/Buttons.jsx";
 import GooeyEffect from "@/components/GooeyEffect/index.jsx";
 import Gif from "@/components/Gif.jsx";
+import useMediaQuery from "@/lib/useMediaQuery";
 
 const HomePageV3 = () => {
+    const isDesktop = useMediaQuery("(min-width: 640px)");
+
     return (
         <div className="relative w-full h-screen overflow-hidden">
-            <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover z-0"
-            >
-                <source src="../../public/media-videos/GOLDEN.mov" type="video/mp4"/>
-            </video>
+            {isDesktop ? (
+                <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="absolute inset-0 w-full h-full object-cover z-0"
+                >
+                    <source src="/media-videos/GOLDEN.mov" type="video/mp4"/>
+                </video>
+            ) : (
+                <img
+                    src="/media-photos/diningwithPEOPLE.jpeg"
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover z-0"
+                />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/90 to-transparent"/>
 
             <div className="absolute inset-0 flex flex-col sm:flex-row w-full h-full z-10">
@@ -42,12 +53,12 @@ const HomePageV3 = () => {
 
             <div className="flex flex-col sm:flex-row w-full h-full relative z-20 pointer-events-none">
                 <div
-                    className="flex flex-col items-center justify-start sm:justify-center w-full sm:w-1/2 h-full gap-y-8 px-6 py-10 overflow-y-auto pointer-events-auto">
+                    className="flex flex-col items-center justify-start sm:justify-center w-full sm:w-1/2 h-full gap-y-6 sm:gap-y-8 px-6 py-8 sm:py-10 overflow-y-auto pointer-events-auto">
                     <div className="flex flex-col items-start justify-start w-full sm:w-[612px] space-y-4 shrink-0">
                         <Gif className={"hover-wipe"}/>
                     </div>
 
-                    <div className="flex sm:hidden flex-col items-center gap-y-6 w-full pb-10">
+                    <div className="flex sm:hidden flex-col items-center gap-y-4 sm:gap-y-6 w-full pb-10">
                         <Buttons label={"book now"} to="/book-now" hoverSrc="/example_image.jpg"/>
                         <Buttons label={`Thursday <br />`} to={"/thursday-pasta-party"}/>
                         <Buttons label={"FRIDAYS LIVE"} to={"/Fridays-Live"}/>

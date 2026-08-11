@@ -1,5 +1,6 @@
 import { useEffect, useRef, useMemo } from 'react'
 import Scene from './Scene'
+import useMediaQuery from '@/lib/useMediaQuery'
 
 const VIDEO_EXTENSIONS = ['.mp4', '.webm', '.mov', '.ogg', '.ogv']
 
@@ -25,7 +26,12 @@ export default function GooeyEffect({
 		return VIDEO_EXTENSIONS.some(ext => clean.endsWith(ext))
 	}, [hoverSrc, isHoverVideo])
 
-	const hoverRef = hoverIsVideo ? hoverVideoRef : hoverImageRef
+	// Hover video is only ever visible via a :hover-driven distortion effect,
+	// which touch devices can't trigger — skip fetching it there entirely.
+	const canHoverVideo = useMediaQuery('(hover: hover) and (pointer: fine)')
+	const shouldLoadHoverVideo = hoverIsVideo && canHoverVideo
+
+	const hoverRef = shouldLoadHoverVideo ? hoverVideoRef : hoverImageRef
 
 	useEffect(() => {
 		const initScene = () => {
@@ -42,13 +48,13 @@ export default function GooeyEffect({
 					} else if (imageRef.current) {
 						imageRef.current.onload = initScene
 					}
-					if (hoverIsVideo) {
+					if (shouldLoadHoverVideo) {
 						hoverVideoRef.current?.load()
 					}
 				} else {
 					sceneRef.current?.destroy()
 					sceneRef.current = null
-					if (hoverIsVideo) {
+					if (shouldLoadHoverVideo) {
 						hoverVideoRef.current?.pause()
 					}
 				}
@@ -65,7 +71,7 @@ export default function GooeyEffect({
 			sceneRef.current?.destroy()
 			sceneRef.current = null
 		}
-	}, [hoverIsVideo])
+	}, [shouldLoadHoverVideo])
 
 	return (
 		<div ref={containerRef} className={`relative ${className}`} style={style}>
@@ -78,16 +84,18 @@ export default function GooeyEffect({
 			/>
 			{hoverSrc && (
 				hoverIsVideo ? (
-					<video
-						ref={hoverVideoRef}
-						src={hoverSrc}
-						crossOrigin="anonymous"
-						muted
-						loop
-						playsInline
-						preload="auto"
-						className="absolute inset-0 w-full h-full opacity-0 object-center"
-					/>
+					shouldLoadHoverVideo && (
+						<video
+							ref={hoverVideoRef}
+							src={hoverSrc}
+							crossOrigin="anonymous"
+							muted
+							loop
+							playsInline
+							preload="auto"
+							className="absolute inset-0 w-full h-full opacity-0 object-center"
+						/>
+					)
 				) : (
 					<img
 						ref={hoverImageRef}
