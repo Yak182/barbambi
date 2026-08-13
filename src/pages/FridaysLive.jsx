@@ -8,7 +8,7 @@ const FridaysLive = () => {
 		<GooeyEffect
 			src={"public/media-photos/68cdc682-a009-4b0a-8809-78c13363075f.jpeg"}
 			hoverSrc="public/media-photos/021105e9-26c6-4a31-8a5b-d34172136fa0.jpeg"
-			className="w-full min-h-screen overflow-hidden"
+			className="min-h-screen overflow-hidden sm:w-1/2 sm:mx-auto"
 			childrenClassName="w-full"
 		>
 			<div>
