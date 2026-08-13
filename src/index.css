@@ -194,12 +194,20 @@ html, body, a, button, input, select, textarea, [role="button"] {
     will-change: transform;
 }
 
-.page-curtain.is-covering {
-    animation: curtain-in 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+.page-curtain.curtain-up.is-covering {
+    animation: curtain-in-up 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
-.page-curtain.is-uncovering {
-    animation: curtain-out 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+.page-curtain.curtain-up.is-uncovering {
+    animation: curtain-out-up 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.page-curtain.curtain-down.is-covering {
+    animation: curtain-in-down 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.page-curtain.curtain-down.is-uncovering {
+    animation: curtain-out-down 500ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
 [data-edc] {
@@ -311,7 +319,7 @@ html, body, a, button, input, select, textarea, [role="button"] {
 }
 
 
-@keyframes curtain-in {
+@keyframes curtain-in-up {
     from {
         transform: translateY(100%);
     }
@@ -320,12 +328,30 @@ html, body, a, button, input, select, textarea, [role="button"] {
     }
 }
 
-@keyframes curtain-out {
+@keyframes curtain-out-up {
     from {
         transform: translateY(0);
     }
     to {
         transform: translateY(-100%);
+    }
+}
+
+@keyframes curtain-in-down {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes curtain-out-down {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100%);
     }
 }
 
