@@ -16,13 +16,15 @@ export function TransitionProvider({ children }) {
 	const navigate = useNavigate()
 	const location = useLocation()
 	const [phase, setPhase] = useState('idle')
+	const [direction, setDirection] = useState('up')
 	const busy = useRef(false)
-	
+
 	const navigateWithTransition = useCallback((to, options) => {
 		if (busy.current) return
 		if (to === location.pathname) return
-		
+
 		busy.current = true
+		setDirection(Math.random() < 0.5 ? 'up' : 'down')
 		setPhase('covering')
 		
 		setTimeout(() => {
@@ -42,7 +44,7 @@ export function TransitionProvider({ children }) {
 			{children}
 			{phase !== 'idle' && (
 				<div aria-hidden className="pointer-events-none fixed inset-0 z-[200] overflow-hidden">
-					<div className={`page-curtain ${phase === 'covering' ? 'is-covering' : 'is-uncovering'}`} />
+					<div className={`page-curtain curtain-${direction} ${phase === 'covering' ? 'is-covering' : 'is-uncovering'}`} />
 				</div>
 			)}
 		</TransitionContext.Provider>
