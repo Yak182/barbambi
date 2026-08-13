@@ -25,3 +25,4 @@ dist-ssr
 /dist.zip
 public/media-videos/*.mp4
 public/media-videos/*.mov
+.claude

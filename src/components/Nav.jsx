@@ -39,7 +39,8 @@ const Nav = () => {
                         <Buttons label="3" to="/book-now" className="!w-30 !text-sm"/>
                         <Buttons label="4" to="/thursday-pasta-party" className="!w-30 !text-sm"/>
                         <Buttons label="5" to="/upcoming" className="!w-30 !text-sm"/>
-                        <Buttons label="6" to="/Rhythm" className="!w-30 !text-sm"/>
+                        <Buttons label="6" to="/Info" className="!w-30 !text-sm"/>
+                        <Buttons label="7" to="/Fridays-Live" className="!w-30 !text-sm"/>
                     </div>
                 )}
 

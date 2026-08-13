@@ -4,7 +4,7 @@ import Buttons from "@/components/Buttons.jsx";
 import VibeCard from "@/components/VibeCard.jsx";
 import ScrollingText from "@/components/ScrollingText.jsx";
 
-const Rhythm = () => {
+const Info = () => {
     return (
         <GooeyEffect
             src={"/gradient-bg.png"}
@@ -16,7 +16,7 @@ const Rhythm = () => {
 
 
                 <div className={"paragraph-styles"}>
-                    <h1 className="font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-white text-4xl md:text-7xl text-center">
+                    <h1 className="font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-bar-bambi-gold text-4xl md:text-7xl text-center">
                         THE NIGHT STARTS AT BAR BAMBI
                     </h1>
                 </div>
@@ -29,7 +29,7 @@ const Rhythm = () => {
                             speed={70}
                             rules={false}
                             fade={false}
-                            itemClassName="!text-6xl md:!text-8xl !text-white/50 !tracking-tight"
+                            itemClassName="!text-6xl md:!text-8xl !text-white/50 !tracking-tight "
                         />
                         <ScrollingText
                             items={["Bar Bambi", "Bambi TESTING", "Dinner With a Vibe", "Your Table is Your Ticket"]}
@@ -50,8 +50,10 @@ const Rhythm = () => {
                     />
                 </div>
 
-                <div className={"paragraph-styles"}>
-                    <h1 className={"font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-white text-4xl md:text-7xl text-center"}>
+
+                <div
+                    className={"paragraph-styles hover:bg-slate-900/45 transition-colors duration-300 rounded"}>
+                    <h1 className={"font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-bar-bambi-gold text-4xl md:text-7xl text-center"}>
                         Step
                         into Bar bambi Restaurant, where your night begins with flavour and ends on the dancefloor. Our
                         unique
@@ -66,7 +68,7 @@ const Rhythm = () => {
                 </div>
 
                 <div className={"paragraph-styles"}>
-                    <h1 className={"font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-white text-4xl md:text-7xl text-center"}>
+                    <h1 className={"font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-bar-bambi-gold text-4xl md:text-7xl text-center"}>
                         EAT. DRINK. DANCE. REPEAT.
                     </h1>
                 </div>
@@ -97,4 +99,4 @@ const Rhythm = () => {
         </GooeyEffect>
     )
 }
-export default Rhythm
+export default Info

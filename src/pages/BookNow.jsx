@@ -7,7 +7,7 @@ const BookNow = () => {
         <GooeyEffect
             src={"public/media-photos/2c38d26b-ba88-48bf-bc3c-c49115efc166.jpeg"}
             hoverSrc={"public/media-photos/0d266c68-7939-46f8-90e1-903f14fa4a5e.jpeg"}
-            className="w-full min-h-screen"
+            className=" min-h-screen items-center  justify-center overflow-hidden sm:mx-50"
             childrenClassName="w-full"
         >
             <div>
@@ -15,7 +15,7 @@ const BookNow = () => {
 
                 <div className={"paragraph-styles lowercase text-lg font-bold "}>
                     <div
-                        className={"flex flex-col hover:bg-slate-900/45 transition-colors duration-300 items-center justify-center gap-6 p-6 rounded"}>
+                        className={"flex flex-col hover:bg-slate-900/45 transition-colors duration-300 items-center justify-center rounded gap-6 p-6"}>
                         <p>BAR BAMBI IS A LATE NIGHT BAR SERVING ITALIAN COCKTAILS, WINE,
                             SHARE
                             PLATES & MUSIC THURSDAY - SUNDAY NIGHT.</p>

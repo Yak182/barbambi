@@ -13,14 +13,17 @@ const PastaParty = () => {
             childrenClassName="w-full"
         >
             <div className={"flex flex-col items-center justify-center mx-auto mb-40"}>
-                <div className={"flex flex-col items-center"}>
-                    <HeaderNews title={"Thursday Pasta Party"} className={"!py-2 "}/>
+                <div
+                    className={"flex flex-col items-center hover:bg-black/35  transition-colors duration-300 rounded-2xl"}>
+                    <HeaderNews title={"Thursday Pasta Party"}
+                                className={"!py-2  "}/>
                     <p className={"paragraph-styles font-bold text-lg !mt-[-25px]"}>8pm - late</p>
                 </div>
 
                 <VideoPlayer src="/media-videos/bambi-video.mov"/>
 
-                <div className={"flex flex-col items-center paragraph-styles text-lg font-bold"}>
+                <div
+                    className={"flex flex-col hover:bg-black/35 transition-colors duration-300 items-center justify-center gap-6 p-6 rounded"}>
                     <p>Join us every week, presented by Panda Thursdays at your favourite laneway venue, Bar Bambi.</p>
                     <p>Featuring our bottomless pasta party package at $69pp showcasing some of our famous dishes of
                         Vodka Pasta and a Limoncello Spritz.</p>

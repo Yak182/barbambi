@@ -10,13 +10,6 @@
     --font-unique: "Editorial", serif;
 }
 
-@font-face {
-    font-family: 'EngraversGothic';
-    src: url('../fonts/EngraversGothicBT.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-}
-
 @keyframes fly-in {
     from {
         opacity: 0;
