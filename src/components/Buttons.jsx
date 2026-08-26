@@ -21,9 +21,9 @@ const Buttons = ({label, to, className = '', hoverSrc}) => {
     );
 
     return (
-        <TransitionLink to={to} className={`${className} relative inline-block group w-[85vw] max-w-[300px] sm:w-[300px]`}>
+        <TransitionLink to={to} className={`${className} relative inline-block group w-[85vw] max-w-[300px] sm:w-[300px] 2xl:w-[360px] 2xl:max-w-[360px]`}>
             <div
-                className="relative aspect-[211.93/90.03] w-full transform duration-200 hover:scale-105 flex items-center justify-center">
+                className="@container relative aspect-[211.93/90.03] w-full transform duration-200 hover:scale-105 flex items-center justify-center">
                 {hoverSrc ? (
                     <GooeyEffect
                         hoverSrc={hoverSrc}

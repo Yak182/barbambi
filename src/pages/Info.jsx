@@ -8,14 +8,14 @@ const Info = () => {
     return (
         <GooeyEffect
             src={"/gradient-bg.png"}
-            hoverSrc="public/media-videos/Grey-Goose_2.mp4"
+            hoverSrc="/media-videos/Grey-Goose_2.mp4"
             className="w-full min-h-screen overflow-hidden"
             childrenClassName="w-full"
         >
             <div className={"flex flex-col items-center justify-center mx-auto p-4 my-20"}>
 
 
-                <div className={"paragraph-styles"}>
+                <div className={"paragraph-styles hover:bg-slate-900/45 transition-colors duration-300 rounded"}>
                     <h1 className="font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-bar-bambi-gold text-4xl md:text-7xl text-center">
                         THE NIGHT STARTS AT BAR BAMBI
                     </h1>
@@ -67,7 +67,7 @@ const Info = () => {
                     />
                 </div>
 
-                <div className={"paragraph-styles"}>
+                <div className={"paragraph-styles hover:bg-slate-900/45 transition-colors duration-300 rounded"}>
                     <h1 className={"font-['Syne',sans-serif] font-extrabold uppercase tracking-tight text-bar-bambi-gold text-4xl md:text-7xl text-center"}>
                         EAT. DRINK. DANCE. REPEAT.
                     </h1>
@@ -77,7 +77,7 @@ const Info = () => {
                     <VibeCard
                         title="Dinner With a Vibe"
                         // href=""
-                        image="public/media-photos/0R7A8403.jpg"
+                        image="/media-photos/0R7A8403.jpg"
                         imageAlt="Dinner with a vibe"
                         description="As the sun sets, the energy rises, The energy Rise, the vibe rises. "
                         cardClassName={"bg-transparent"}
@@ -86,7 +86,7 @@ const Info = () => {
                     <VibeCard
                         title="Your Table is Your Ticket"
                         // href=""
-                        image="public/media-photos/0R7A0366.jpg"
+                        image="/media-photos/0R7A0366.jpg"
                         imageAlt="Dinner with a vibe"
                         description="book your dinner and get a complimentary access to the club"
                         cardClassName={"bg-transparent"}

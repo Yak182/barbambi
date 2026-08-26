@@ -8,7 +8,7 @@ const Sunday = () => {
 	return (
 		<GooeyEffect
 			src={"/gradient-bg.png"}
-			hoverSrc="public/media-photos/BarBambi_013-2-1024x683.jpg"
+			hoverSrc="/media-photos/BarBambi_013-2-1024x683.jpg"
 			className="w-full min-h-screen overflow-hidden"
 			childrenClassName="w-full "
 		>

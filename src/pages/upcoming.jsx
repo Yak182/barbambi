@@ -26,9 +26,9 @@ const Upcoming = () => {
                     />
                 </GooeyEffect>
 
-                <div className="flex flex-col md:flex-row w-full lg:w-1/2 lg:h-full">
+                <div className="flex flex-col md:flex-row lg:flex-col xl:flex-row w-full lg:w-1/2 lg:h-full">
                     <div
-                        className="flex items-center justify-center w-full md:w-1/2 px-4 sm:px-8 py-8 md:py-6">
+                        className="flex items-center justify-center w-full md:w-1/2 lg:w-full xl:w-1/2 px-4 sm:px-8 py-8 md:py-6">
                         <EventDetailCard
                             className={"w-full h-full scrollbar-none"}
                             facts={[
@@ -37,7 +37,7 @@ const Upcoming = () => {
                                     value: `Heading out for the night calls for effortless style that balances comfort and elegance.`
                                 },
                                 {
-                                    image: "public/media-photos/021105e9-26c6-4a31-8a5b-d34172136fa0.jpeg",
+                                    image: "/media-photos/021105e9-26c6-4a31-8a5b-d34172136fa0.jpeg",
                                 },
                             ]}
                         />
@@ -45,7 +45,7 @@ const Upcoming = () => {
 
 
                     <div
-                        className="flex flex-col justify-center gap-6 w-full md:w-1/2 px-4 sm:px-8 py-8 md:py-6 bg-white md:overflow-y-auto border-b-[16px] border-solid border-transparent [border-image:url('/gradient-bg.png')_30_round] sm:border-b-[0px] ">
+                        className="flex flex-col justify-center gap-6 w-full md:w-1/2 lg:w-full xl:w-1/2 px-4 sm:px-8 py-8 md:py-6 bg-white md:overflow-y-auto border-b-[16px] border-solid border-transparent [border-image:url('/gradient-bg.png')_30_round] sm:border-b-[0px] ">
                         <EventDetailCard
                             className={"w-full"}
                             facts={[
@@ -149,11 +149,11 @@ const Upcoming = () => {
                         <EventDetailCard
                             className={"w-full h-full scrollbar-none items-center justify-center"}
                             facts={[
-                                {label: "Attire", value: "Vintage Glam"},
+                                {label: "Attire", value: "Vintage "},
                                 {label: "Cost", value: "$89pp"},
-                                {label: "Attire", value: "Vintage Glam"},
+                                {label: "Attire", value: "Vintage "},
                                 {label: "Cost", value: "$89pp"},
-                                {label: "Attire", value: "Vintage Glam"},
+                                {label: "Attire", value: "Vintage"},
                             ]}
                         />
 
@@ -169,7 +169,7 @@ const Upcoming = () => {
                     goldHighlight={"#fff5f5"}
                     brackets={true}
                     facts={[
-                        {label: "Attire", value: "Vintage Glam"},
+                        {label: "Attire", value: "Vintage"},
                         {label: "Cost", value: "$120pp"},
                         {
                             image: "/media-photos/0R7A8403.jpg",

@@ -1,6 +1,5 @@
 import Nav from "./components/Nav.jsx";
 import Footer from "./components/Footer.jsx";
-import HomePage from "./pages/HomePage.jsx";
 import {Routes, Route} from "react-router-dom";
 import BookNow from "./pages/BookNow.jsx";
 import PastaParty from "./pages/Pasta-party.jsx";
@@ -27,7 +26,7 @@ function App() {
             <CustomCursor/>
             <Nav/>
             <Routes>
-                <Route path="/" element={<HomePage/>}/>
+                <Route path="/" element={<HomePageV2/>}/>
                 <Route path="/book-now" element={<BookNow/>}/>
                 <Route path={"/thursday-pasta-party"} element={<PastaParty/>}/>
                 <Route path={"/Fridays-Live"} element={<FridaysLive/>}/>

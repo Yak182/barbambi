@@ -1,26 +1,24 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import {Menu, X} from 'lucide-react'
 import Buttons from "@/components/Buttons.jsx";
 import TransitionLink from "@/RouteTransition/TransitionLink.jsx";
+import {navLinks} from "@/constants/index.js";
+
+const MOBILE_BREAKPOINT = 768;
 
 const Nav = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isMobile, setIsMobile] = useState(
+        typeof window !== "undefined" && window.innerWidth < MOBILE_BREAKPOINT
+    );
+
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-
-    const navLinks = [
-        {to: "/", label: "Home"},
-        {to: "/about", label: "About"},
-        {to: "/upcoming", label: "UPCOMING EVENTS"},
-        {to: "/open-hours", label: "open hours"},
-        {to: "/book-now", label: "reservations"},
-        {to: "/menu", label: "menu"},
-        {to: "/functions", label: "functions, events & private dining"},
-        {to: "/contact", label: "contact"},
-        {to: "/media", label: "media"},
-        {to: "/employment", label: "employment opportunities"},
-        {to: "/t&cs", label: "terms and conditions"},
-    ];
 
     return (
         <nav className="sticky top-0 z-[80] w-full border-slate-900/50">
@@ -32,15 +30,15 @@ const Nav = () => {
                     </TransitionLink>
                 </div>
 
-                {!isMenuOpen && (
-                    <div className="flex gap-4">
-                        <Buttons label="1" to="/concept-2" className="!w-30 !text-sm"/>
-                        <Buttons label="2" to="/concept-1" className="!w-30 !text-sm"/>
-                        <Buttons label="3" to="/book-now" className="!w-30 !text-sm"/>
-                        <Buttons label="4" to="/thursday-pasta-party" className="!w-30 !text-sm"/>
-                        <Buttons label="5" to="/upcoming" className="!w-30 !text-sm"/>
-                        <Buttons label="6" to="/Info" className="!w-30 !text-sm"/>
-                        <Buttons label="7" to="/Fridays-Live" className="!w-30 !text-sm"/>
+                {!isMenuOpen && !isMobile && (
+                    <div className="flex gap-2 xl:gap-4 min-w-0">
+                        <Buttons label="1" to="/concept-2" className="w-20! md:w-24! xl:w-30! text-xs!"/>
+                        <Buttons label="2" to="/concept-1" className="w-20! md:w-24! xl:w-30! text-xs!"/>
+                        <Buttons label="3" to="/book-now" className="w-20! md:w-24! xl:w-30! text-xs!"/>
+                        <Buttons label="4" to="/thursday-pasta-party" className="w-20! md:w-24! xl:w-30! text-xs!"/>
+                        <Buttons label="5" to="/upcoming" className="w-20! md:w-24! xl:w-30! text-xs!"/>
+                        <Buttons label="6" to="/Info" className="w-20! md:w-24! xl:w-30! text-xs!"/>
+                        <Buttons label="7" to="/Fridays-Live" className="w-20! md:w-24! xl:w-30! text-xs!"/>
                     </div>
                 )}
 

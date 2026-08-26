@@ -2,7 +2,7 @@ import Gif from "@/components/Gif.jsx";
 
 const HeaderNews = ({title, hideImage = false, className = "",}) => {
     return (
-        <div className={"flex flex-col items-center mb-5 justify-center w-full sm:w-[612px] space-y-4 mx-auto"}>
+        <div className={"flex flex-col items-center mb-5 justify-center w-full max-w-[612px] space-y-4 mx-auto"}>
             {!hideImage && (
 				<Gif />
             )}
